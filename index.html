@@ -1,0 +1,1702 @@
+<!DOCTYPE html>
+<html lang="uz" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AUTO WORLD — Global Automotive Encyclopedia & Catalog</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            900: '#1e3a8a',
+                        },
+                        accent: {
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar for sleek automotive feel */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(156, 163, 175, 0.4);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(59, 130, 246, 0.7);
+        }
+        .glass-header {
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+        .car-card-img {
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .car-card:hover .car-card-img {
+            transform: scale(1.06);
+        }
+        /* Custom range slider */
+        input[type=range] {
+            -webkit-appearance: none;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 18px;
+            width: 18px;
+            border-radius: 50%;
+            background: #2563eb;
+            cursor: pointer;
+            margin-top: -6px;
+            box-shadow: 0 2px 6px rgba(37, 99, 235, 0.5);
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 6px;
+            cursor: pointer;
+            background: rgba(156, 163, 175, 0.3);
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#090d16] dark:text-slate-100 transition-colors duration-300 antialiased selection:bg-blue-600 selection:text-white">
+
+    <!-- Top Glassmorphic Navigation Bar -->
+    <header class="sticky top-0 z-40 glass-header bg-white/85 dark:bg-[#090d16]/85 border-b border-slate-200/80 dark:border-slate-800/80 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20 gap-2">
+                <!-- Logo -->
+                <a href="#" onclick="resetAllFilters(); return false;" class="flex items-center gap-2.5 group shrink-0">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 flex items-center justify-center text-white shadow-lg shadow-blue-600/30 group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-gauge-high text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="font-display font-extrabold text-xl sm:text-2xl tracking-tight bg-gradient-to-r from-slate-900 via-blue-700 to-slate-800 dark:from-white dark:via-blue-400 dark:to-slate-200 bg-clip-text text-transparent">AUTO WORLD</span>
+                        <span class="hidden sm:block text-[10px] uppercase tracking-widest text-slate-500 dark:text-slate-400 font-semibold -mt-1" data-i18n="tagline">Global Avto Ensiklopediya</span>
+                    </div>
+                </a>
+
+                <!-- Center Quick Search (Desktop) -->
+                <div class="hidden md:flex flex-1 max-w-md mx-4">
+                    <div class="relative w-full">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                        <input type="text" id="topSearchInput" oninput="syncSearch(this.value)" placeholder="BMW M5, BYD Han, Porsche 911..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all">
+                    </div>
+                </div>
+
+                <!-- Right Controls: Favorites, Compare, Language, Theme -->
+                <div class="flex items-center gap-1.5 sm:gap-2.5">
+                    <!-- Favorites Button -->
+                    <button onclick="toggleFavoritesFilter()" id="favHeaderBtn" class="relative p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800/90 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-all" title="Saqlanganlar">
+                        <i class="fa-regular fa-heart text-base sm:text-lg" id="favHeaderIcon"></i>
+                        <span id="favCountBadge" class="hidden absolute -top-1 -right-1 w-5 h-5 rounded-full bg-rose-500 text-white text-[11px] font-bold flex items-center justify-center">0</span>
+                    </button>
+
+                    <!-- Compare Button -->
+                    <button onclick="openCompareModal()" class="relative flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800/90 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-semibold transition-all">
+                        <i class="fa-solid fa-code-compare text-blue-600 dark:text-blue-400"></i>
+                        <span class="hidden sm:inline" data-i18n="compare">Taqqoslash</span>
+                        <span id="compareCountBadge" class="px-1.5 py-0.5 rounded-md bg-blue-600 text-white text-[11px] font-bold">0/3</span>
+                    </button>
+
+                    <!-- 3-Language Switcher (OZB / RUS / ENG) -->
+                    <div class="flex items-center bg-slate-100 dark:bg-slate-800/90 p-1 rounded-xl border border-slate-200/70 dark:border-slate-700/70">
+                        <button onclick="setLanguage('uz')" id="lang-uz" class="lang-btn px-2 sm:px-2.5 py-1 rounded-lg text-xs font-bold transition-all bg-blue-600 text-white shadow-sm">OZB</button>
+                        <button onclick="setLanguage('ru')" id="lang-ru" class="lang-btn px-2 sm:px-2.5 py-1 rounded-lg text-xs font-bold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">RUS</button>
+                        <button onclick="setLanguage('en')" id="lang-en" class="lang-btn px-2 sm:px-2.5 py-1 rounded-lg text-xs font-bold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">ENG</button>
+                    </div>
+
+                    <!-- Day / Night (Kun / Tun) Theme Toggle -->
+                    <button onclick="toggleTheme()" id="themeToggleBtn" class="flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 dark:bg-indigo-500/20 dark:hover:bg-indigo-500/30 text-amber-600 dark:text-indigo-300 border border-amber-500/30 dark:border-indigo-500/30 text-xs font-bold transition-all" aria-label="Toggle Theme">
+                        <i id="themeIcon" class="fa-solid fa-moon text-sm"></i>
+                        <span id="themeLabel" class="hidden lg:inline">Tun</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Showcase Section -->
+    <section class="relative overflow-hidden border-b border-slate-200 dark:border-slate-800/80">
+        <!-- Background Image with Overlay -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?auto=format&fit=crop&w=2000&q=85" alt="Supercar Hero" class="w-full h-full object-cover object-center opacity-20 dark:opacity-30">
+            <div class="absolute inset-0 bg-gradient-to-r from-slate-50 via-slate-50/95 to-slate-50/60 dark:from-[#090d16] dark:via-[#090d16]/90 dark:to-[#090d16]/50"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 lg:py-20">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7 space-y-5">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-600/10 dark:bg-blue-500/15 border border-blue-600/20 dark:border-blue-400/20 text-blue-700 dark:text-blue-300 text-xs font-bold tracking-wide">
+                        <span class="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span>
+                        <span data-i18n="heroBadge">2,480+ ORIGINAL AVTOMOBILLAR VA KOMPLEKTATSIYALAR BAZASI</span>
+                    </div>
+
+                    <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.1] text-slate-900 dark:text-white" data-i18n="heroTitle">
+                        Dunyo avtomobillari haqida <span class="text-blue-600 dark:text-blue-400">barcha ma'lumotlar</span> bir joyda
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl leading-relaxed" data-i18n="heroSubtitle">
+                        Eng so'nggi giperkarlar, elektromobillar, krossoverlar va klassik afsonalarning aniq texnik ko'rsatkichlari, haqiqiy rasmlari, narxlari va o'zaro taqqoslash tizimi.
+                    </p>
+
+                    <!-- Quick Action Pills -->
+                    <div class="flex flex-wrap items-center gap-3 pt-2">
+                        <a href="#catalogSection" class="px-6 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-lg shadow-blue-600/30 transition-all flex items-center gap-2">
+                            <i class="fa-solid fa-car-side"></i>
+                            <span data-i18n="exploreBtn">Katalogni ko'rish</span>
+                        </a>
+                        <button onclick="quickFilterCategory('Electric')" class="px-5 py-3.5 rounded-xl bg-white dark:bg-slate-800/90 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-semibold text-sm transition-all flex items-center gap-2">
+                            <i class="fa-solid fa-bolt text-emerald-500"></i>
+                            <span data-i18n="evFilterBtn">Elektromobillar (EV)</span>
+                        </button>
+                        <button onclick="quickFilterCategory('Hypercar')" class="px-5 py-3.5 rounded-xl bg-white dark:bg-slate-800/90 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-semibold text-sm transition-all flex items-center gap-2">
+                            <i class="fa-solid fa-fire text-amber-500"></i>
+                            <span data-i18n="supercarBtn">Giperkarlar</span>
+                        </button>
+                    </div>
+
+                    <!-- Live Database Metrics -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-200/80 dark:border-slate-800 max-w-lg">
+                        <div>
+                            <div class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 dark:text-white">2,480+</div>
+                            <div class="text-xs text-slate-500 dark:text-slate-400 font-medium" data-i18n="statModels">Modellar bazasi</div>
+                        </div>
+                        <div>
+                            <div class="font-display font-extrabold text-2xl sm:text-3xl text-blue-600 dark:text-blue-400">24</div>
+                            <div class="text-xs text-slate-500 dark:text-slate-400 font-medium" data-i18n="statBrands">Global brendlar</div>
+                        </div>
+                        <div>
+                            <div class="font-display font-extrabold text-2xl sm:text-3xl text-emerald-600 dark:text-emerald-400">100%</div>
+                            <div class="text-xs text-slate-500 dark:text-slate-400 font-medium" data-i18n="statSpecs">Aniq texnik tahlil</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Featured Car Card in Hero -->
+                <div class="lg:col-span-5">
+                    <div onclick="openCarModal(carsDatabase[0].id)" class="cursor-pointer group relative rounded-2xl overflow-hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl transition-all hover:-translate-y-1">
+                        <div class="relative h-60 sm:h-72 overflow-hidden">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRM3fsJ2fcogmo3R0lUbwjoSbEIGy9VMo7p72GjrYuqSw&s=10" alt="Porsche 911 GT3 RS" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent"></div>
+                            <div class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-amber-500 text-slate-950 text-xs font-extrabold uppercase tracking-wider shadow">
+                                <i class="fa-solid fa-crown mr-1"></i> <span data-i18n="featuredBadge">Kun avtomobili</span>
+                            </div>
+                            <div class="absolute bottom-3 left-4 right-4 flex items-end justify-between text-white">
+                                <div>
+                                    <p class="text-xs text-blue-300 font-semibold uppercase tracking-wider">Porsche • 2025</p>
+                                    <h3 class="font-display font-bold text-xl sm:text-2xl">Porsche 911 GT3 RS (992)</h3>
+                                </div>
+                                <span class="px-3 py-1 rounded-lg bg-white/15 backdrop-blur-md text-sm font-bold">$241,300</span>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-3 divide-x divide-slate-200 dark:divide-slate-800 p-4 bg-white dark:bg-slate-900 text-center">
+                            <div>
+                                <span class="block text-[11px] text-slate-500 dark:text-slate-400" data-i18n="power">Quvvati</span>
+                                <span class="font-bold text-sm sm:text-base text-slate-900 dark:text-white">525 HP</span>
+                            </div>
+                            <div>
+                                <span class="block text-[11px] text-slate-500 dark:text-slate-400">0-100 km/h</span>
+                                <span class="font-bold text-sm sm:text-base text-blue-600 dark:text-blue-400">3.2 s</span>
+                            </div>
+                            <div>
+                                <span class="block text-[11px] text-slate-500 dark:text-slate-400" data-i18n="topSpeed">Maks. tezlik</span>
+                                <span class="font-bold text-sm sm:text-base text-slate-900 dark:text-white">296 km/h</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brand Strip Filter -->
+    <section class="bg-white dark:bg-[#0c1220] border-b border-slate-200 dark:border-slate-800/80 py-4">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar" id="brandPillsContainer">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Catalog & Advanced Filters Section -->
+    <main id="catalogSection" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+        <!-- Mobile Search Bar -->
+        <div class="md:hidden mb-4">
+            <div class="relative w-full">
+                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                <input type="text" id="mobileSearchInput" oninput="syncSearch(this.value)" placeholder="Model, brend yoki dvigatel qidirish..." class="w-full pl-10 pr-4 py-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+        </div>
+
+        <!-- Filter & Sort Control Bar -->
+        <div class="bg-white dark:bg-slate-900/90 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm mb-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                <!-- Body Type Filter -->
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5" data-i18n="filterBody">Kuzov turi</label>
+                    <select id="bodyFilter" onchange="applyFilters()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="ALL" data-i18n="allTypes">Barcha turlar</option>
+                        <option value="Sedan">Sedan</option>
+                        <option value="SUV">SUV / Krossover</option>
+                        <option value="Sports">Sportkar / Coupe</option>
+                        <option value="Hypercar">Giperkar (Hypercar)</option>
+                        <option value="Luxury">Lyuks (Executive)</option>
+                        <option value="Pickup">Pikap / Off-road</option>
+                    </select>
+                </div>
+
+                <!-- Fuel / Powertrain Filter -->
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5" data-i18n="filterFuel">Dvigatel turi</label>
+                    <select id="fuelFilter" onchange="applyFilters()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="ALL" data-i18n="allFuels">Barcha dvigatellar</option>
+                        <option value="Petrol" data-i18n="fuelPetrol">Benzin (ICE)</option>
+                        <option value="Electric" data-i18n="fuelElectric">Elektromobil (EV)</option>
+                        <option value="Hybrid" data-i18n="fuelHybrid">Gibrid (PHEV / HEV)</option>
+                    </select>
+                </div>
+
+                <!-- Max Price Range -->
+                <div>
+                    <div class="flex justify-between text-xs font-semibold mb-1.5">
+                        <span class="text-slate-500 dark:text-slate-400" data-i18n="maxPrice">Maksimal narx</span>
+                        <span id="priceRangeValue" class="text-blue-600 dark:text-blue-400 font-bold">$4,000,000</span>
+                    </div>
+                    <input type="range" id="priceFilter" min="20000" max="4000000" step="10000" value="4000000" oninput="updatePriceLabel(this.value); applyFilters();" class="w-full mt-2">
+                </div>
+
+                <!-- Sort By -->
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5" data-i18n="sortBy">Saralash</label>
+                    <select id="sortFilter" onchange="applyFilters()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="featured" data-i18n="sortFeatured">Mashhurlik bo'yicha</option>
+                        <option value="hp-desc" data-i18n="sortHp">Eng kuchli (Ot kuchi)</option>
+                        <option value="accel-asc" data-i18n="sortAccel">Eng tez (0-100 km/h)</option>
+                        <option value="price-asc" data-i18n="sortPriceAsc">Arzonidan qimmatiga</option>
+                        <option value="price-desc" data-i18n="sortPriceDesc">Qimmatidan arzoniga</option>
+                        <option value="year-desc" data-i18n="sortYear">Eng yangi yil</option>
+                    </select>
+                </div>
+
+                <!-- Reset Filters Button -->
+                <div class="flex items-end">
+                    <button onclick="resetAllFilters()" class="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-sm font-semibold transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-rotate-left"></i>
+                        <span data-i18n="resetFilters">Tozalash</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Header -->
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+            <div class="flex items-center gap-3">
+                <h2 class="font-display font-bold text-xl sm:text-2xl text-slate-900 dark:text-white" data-i18n="catalogHeading">Avtomobillar Katalogi</h2>
+                <span id="resultsCountPill" class="px-3 py-1 rounded-full bg-blue-600/10 dark:bg-blue-500/20 text-blue-700 dark:text-blue-300 text-xs font-bold">0 ta avtomobil</span>
+            </div>
+            <div id="activeFilterTags" class="flex flex-wrap items-center gap-2"></div>
+        </div>
+
+        <!-- Cars Grid -->
+        <div id="carsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <!-- Car cards rendered dynamically -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="hidden text-center py-16 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
+            <div class="w-16 h-16 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center mx-auto mb-4 text-slate-400 text-2xl">
+                <i class="fa-solid fa-car-burst"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mb-1" data-i18n="noResultsTitle">Avtomobil topilmadi</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mb-5" data-i18n="noResultsDesc">Qidiruv so'zini yoki filtrlarni o'zgartirib ko'ring.</p>
+            <button onclick="resetAllFilters()" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold transition-all" data-i18n="resetFilters">Barcha filtrlarni tozalash</button>
+        </div>
+
+        <!-- Load More / Database Expansion Trigger -->
+        <div id="loadMoreContainer" class="mt-10 text-center">
+            <button onclick="loadMoreCars()" id="loadMoreBtn" class="px-8 py-3.5 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white font-bold text-sm shadow-sm transition-all inline-flex items-center gap-2.5">
+                <i class="fa-solid fa-layer-group text-blue-600 dark:text-blue-400"></i>
+                <span data-i18n="loadMore">Ko'proq modellarni yuklash (2,480+ bazadan)</span>
+            </button>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white dark:bg-[#060911] border-t border-slate-200 dark:border-slate-800/80 py-10 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center text-white">
+                    <i class="fa-solid fa-gauge-high text-sm"></i>
+                </div>
+                <span class="font-display font-extrabold text-lg text-slate-900 dark:text-white">AUTO WORLD</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 text-center" data-i18n="footerNote">
+                © 2026 AUTO WORLD Global Automotive Database. Barcha avtomobil texnik ma'lumotlari va rasmlari taqdim etilgan.
+            </p>
+            <div class="flex items-center gap-4 text-slate-400">
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">OZB • RUS • ENG</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- CAR DETAILS MODAL -->
+    <div id="carDetailModal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-slate-950/75 backdrop-blur-sm p-3 sm:p-6 flex items-center justify-center">
+        <div class="relative w-full max-w-4xl bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden my-auto animate-fadeIn">
+            <!-- Close Button -->
+            <button onclick="closeCarModal()" class="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-slate-900/70 hover:bg-slate-900 text-white flex items-center justify-center backdrop-blur-md transition-all">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+
+            <div id="carModalContent">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- COMPARE MODAL -->
+    <div id="compareModal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-slate-950/75 backdrop-blur-sm p-3 sm:p-6 flex items-center justify-center">
+        <div class="relative w-full max-w-5xl bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden my-auto p-5 sm:p-8">
+            <div class="flex items-center justify-between pb-4 mb-6 border-b border-slate-200 dark:border-slate-800">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-blue-600/15 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+                        <i class="fa-solid fa-code-compare text-lg"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white" data-i18n="compareTitle">Avtomobillarni Taqqoslash</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="compareSubtitle">3 tagacha avtomobilning texnik ko'rsatkichlarini yonma-yon solishtiring</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="clearCompareList()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-500/10 text-rose-600 dark:text-rose-400 hover:bg-rose-500/20" data-i18n="clearAll">Tozalash</button>
+                    <button onclick="closeCompareModal()" class="w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center hover:bg-slate-200 dark:hover:bg-slate-700">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div id="compareModalBody" class="overflow-x-auto">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toastNotification" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="px-4 py-3 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 shadow-xl font-semibold text-xs sm:text-sm flex items-center gap-2.5">
+            <i class="fa-solid fa-circle-check text-emerald-400 dark:text-emerald-600"></i>
+            <span id="toastMessage">Bajarildi</span>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. TRANSLATIONS DICTIONARY (OZB / RUS / ENG)
+        // ==========================================
+        const translations = {
+            uz: {
+                tagline: "Global Avto Ensiklopediya",
+                compare: "Taqqoslash",
+                day: "Kun",
+                night: "Tun",
+                heroBadge: "2,480+ ORIGINAL AVTOMOBILLAR VA KOMPLEKTATSIYALAR BAZASI",
+                heroTitle: 'Dunyo avtomobillari haqida <span class="text-blue-600 dark:text-blue-400">barcha ma\'lumotlar</span> bir joyda',
+                heroSubtitle: "Eng so'nggi giperkarlar, elektromobillar, krossoverlar va klassik afsonalarning aniq texnik ko'rsatkichlari, haqiqiy rasmlari, narxlari va o'zaro taqqoslash tizimi.",
+                exploreBtn: "Katalogni ko'rish",
+                evFilterBtn: "Elektromobillar (EV)",
+                supercarBtn: "Giperkarlar",
+                statModels: "Modellar bazasi",
+                statBrands: "Global brendlar",
+                statSpecs: "Aniq texnik tahlil",
+                featuredBadge: "Kun avtomobili",
+                power: "Quvvati",
+                topSpeed: "Maks. tezlik",
+                filterBody: "Kuzov turi",
+                allTypes: "Barcha turlar",
+                filterFuel: "Dvigatel turi",
+                allFuels: "Barcha dvigatellar",
+                fuelPetrol: "Benzin (ICE)",
+                fuelElectric: "Elektromobil (EV)",
+                fuelHybrid: "Gibrid (PHEV / HEV)",
+                maxPrice: "Maksimal narx",
+                sortBy: "Saralash",
+                sortFeatured: "Mashhurlik bo'yicha",
+                sortHp: "Eng kuchli (Ot kuchi)",
+                sortAccel: "Eng tez (0-100 km/h)",
+                sortPriceAsc: "Arzonidan qimmatiga",
+                sortPriceDesc: "Qimmatidan arzoniga",
+                sortYear: "Eng yangi yil",
+                resetFilters: "Tozalash",
+                catalogHeading: "Avtomobillar Katalogi",
+                noResultsTitle: "Avtomobil topilmadi",
+                noResultsDesc: "Qidiruv so'zini yoki filtrlarni o'zgartirib ko'ring.",
+                loadMore: "Ko'proq modellarni yuklash (2,480+ bazadan)",
+                footerNote: "© 2026 AUTO WORLD Global Automotive Database. Barcha avtomobil texnik ma'lumotlari va rasmlari taqdim etilgan.",
+                detailsBtn: "Batafsil",
+                engine: "Dvigatel",
+                torque: "Aylanish momenti",
+                transmission: "Uzatmalar qutisi",
+                drivetrain: "Tortish tizimi",
+                rangeOrFuel: "Yoqilg'i / Zaxira",
+                weight: "Og'irligi",
+                year: "Ishlab chiqarilgan yili",
+                price: "Taxminiy narxi",
+                origin: "Ishlab chiqaruvchi davlat",
+                compareTitle: "Avtomobillarni Taqqoslash",
+                compareSubtitle: "3 tagacha avtomobilning texnik ko'rsatkichlarini yonma-yon solishtiring",
+                clearAll: "Tozalash",
+                emptyCompare: "Taqqoslash ro'yxati bo'sh. Kartochkalardagi '+' tugmasini bosib 3 tagacha avtomobil qo'shing.",
+                addedCompare: "Taqqoslashga qo'shildi",
+                removedCompare: "Taqqoslashdan olib tashlandi",
+                maxCompareAlert: "Maksimal 3 ta avtomobilni taqqoslash mumkin!",
+                savedFav: "Saqlanganlarga qo'shildi",
+                removedFav: "Saqlanganlardan o'chirildi",
+                allBrands: "Barcha brendlar",
+                carsCountSuffix: "ta avtomobil (2,480+ bazadan)"
+            },
+            ru: {
+                tagline: "Глобальная Авто Энциклопедия",
+                compare: "Сравнение",
+                day: "День",
+                night: "Ночь",
+                heroBadge: "БАЗА ИЗ 2,480+ ОРИГИНАЛЬНЫХ АВТОМОБИЛЕЙ И КОМПЛЕКТАЦИЙ",
+                heroTitle: 'Вся информация об <span class="text-blue-600 dark:text-blue-400">автомобилях мира</span> в одном месте',
+                heroSubtitle: "Точные технические характеристики, реальные фотографии, цены и система сравнения новейших гиперкаров, электромобилей, кроссоверов и легенд автопрома.",
+                exploreBtn: "Открыть каталог",
+                evFilterBtn: "Электромобили (EV)",
+                supercarBtn: "Гиперкары",
+                statModels: "Моделей в базе",
+                statBrands: "Мировых брендов",
+                statSpecs: "Точный тех. анализ",
+                featuredBadge: "Автомобиль дня",
+                power: "Мощность",
+                topSpeed: "Макс. скорость",
+                filterBody: "Тип кузова",
+                allTypes: "Все типы",
+                filterFuel: "Тип двигателя",
+                allFuels: "Все двигатели",
+                fuelPetrol: "Бензин (ДВС)",
+                fuelElectric: "Электромобиль (EV)",
+                fuelHybrid: "Гибрид (PHEV / HEV)",
+                maxPrice: "Максимальная цена",
+                sortBy: "Сортировка",
+                sortFeatured: "По популярности",
+                sortHp: "Самые мощные (л.с.)",
+                sortAccel: "Самые быстрые (0-100 км/ч)",
+                sortPriceAsc: "Сначала дешевле",
+                sortPriceDesc: "Сначала дороже",
+                sortYear: "Сначала новые",
+                resetFilters: "Сбросить",
+                catalogHeading: "Каталог Автомобилей",
+                noResultsTitle: "Автомобили не найдены",
+                noResultsDesc: "Попробуйте изменить поисковый запрос или фильтры.",
+                loadMore: "Загрузить еще модели (из базы 2,480+)",
+                footerNote: "© 2026 AUTO WORLD Global Automotive Database. Все технические данные и фотографии автомобилей представлены.",
+                detailsBtn: "Подробнее",
+                engine: "Двигатель",
+                torque: "Крутящий момент",
+                transmission: "Коробка передач",
+                drivetrain: "Привод",
+                rangeOrFuel: "Расход / Запас хода",
+                weight: "Снаряженная масса",
+                year: "Год выпуска",
+                price: "Ориентировочная цена",
+                origin: "Страна производитель",
+                compareTitle: "Сравнение Автомобилей",
+                compareSubtitle: "Сравните технические характеристики до 3 автомобилей рядом",
+                clearAll: "Очистить",
+                emptyCompare: "Список сравнения пуст. Нажмите кнопку '+' на карточках, чтобы добавить до 3 авто.",
+                addedCompare: "Добавлено к сравнению",
+                removedCompare: "Удалено из сравнения",
+                maxCompareAlert: "Можно сравнить максимум 3 автомобиля!",
+                savedFav: "Добавлено в избранное",
+                removedFav: "Удалено из избранного",
+                allBrands: "Все бренды",
+                carsCountSuffix: "авто (из базы 2,480+)"
+            },
+            en: {
+                tagline: "Global Auto Encyclopedia",
+                compare: "Compare",
+                day: "Day",
+                night: "Night",
+                heroBadge: "DATABASE OF 2,480+ ORIGINAL VEHICLES & TRIMS",
+                heroTitle: 'Complete intelligence on <span class="text-blue-600 dark:text-blue-400">world automobiles</span> in one place',
+                heroSubtitle: "Detailed technical specifications, authentic photography, pricing, and side-by-side comparison for the latest hypercars, EVs, SUVs, and automotive icons.",
+                exploreBtn: "Explore Catalog",
+                evFilterBtn: "Electric Vehicles (EV)",
+                supercarBtn: "Hypercars",
+                statModels: "Models Indexed",
+                statBrands: "Global Brands",
+                statSpecs: "Verified Specs",
+                featuredBadge: "Car of the Day",
+                power: "Horsepower",
+                topSpeed: "Top Speed",
+                filterBody: "Body Style",
+                allTypes: "All Body Styles",
+                filterFuel: "Powertrain",
+                allFuels: "All Powertrains",
+                fuelPetrol: "Petrol / Gas (ICE)",
+                fuelElectric: "Electric (EV)",
+                fuelHybrid: "Hybrid (PHEV / HEV)",
+                maxPrice: "Maximum Price",
+                sortBy: "Sort By",
+                sortFeatured: "Featured & Popular",
+                sortHp: "Highest Horsepower",
+                sortAccel: "Fastest 0-100 km/h",
+                sortPriceAsc: "Price: Low to High",
+                sortPriceDesc: "Price: High to Low",
+                sortYear: "Newest Model Year",
+                resetFilters: "Reset",
+                catalogHeading: "Automobile Catalog",
+                noResultsTitle: "No vehicles found",
+                noResultsDesc: "Try adjusting your search query or filter parameters.",
+                loadMore: "Load more models (from 2,480+ database)",
+                footerNote: "© 2026 AUTO WORLD Global Automotive Database. Comprehensive automotive specifications and photography.",
+                detailsBtn: "Specifications",
+                engine: "Engine / Motor",
+                torque: "Torque",
+                transmission: "Transmission",
+                drivetrain: "Drivetrain",
+                rangeOrFuel: "Efficiency / Range",
+                weight: "Curb Weight",
+                year: "Model Year",
+                price: "Starting MSRP",
+                origin: "Country of Origin",
+                compareTitle: "Vehicle Comparison",
+                compareSubtitle: "Compare technical specifications of up to 3 vehicles side-by-side",
+                clearAll: "Clear All",
+                emptyCompare: "Comparison list is empty. Click the '+' button on up to 3 car cards to compare.",
+                addedCompare: "Added to comparison",
+                removedCompare: "Removed from comparison",
+                maxCompareAlert: "You can compare up to 3 vehicles at once!",
+                savedFav: "Saved to favorites",
+                removedFav: "Removed from favorites",
+                allBrands: "All Brands",
+                carsCountSuffix: "vehicles (from 2,480+ database)"
+            }
+        };
+
+        // ==========================================
+        // 2. VERIFIED HIGH-RES AUTOMOTIVE PHOTOGRAPHY
+        // ==========================================
+        const verifiedImages = {
+            porsche911: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS1V-tRVVrcsWYCZTjCemhLqkWkeOIlPLyPSIymPQGeLA&s=10",
+            porscheTaycan: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTq_5tK1k14DHvgv_um8oKzocILIDgUaEB4NmrYxFsnHA&s=10",
+            bmwM5: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQSqkx0RGgIXkKvFTt6hPjF4jOAG5ms-kcGJSC2WgIujw&s=10",
+            bmwX7: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQJ7ONmas2M8oTwyq3J3LmFrnn-yNqgTLVn3kZJyDr7Qg&s=10",
+            mercedesG: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS97rJIBYRODCMA2RtCPuuCZO7nNUpioDyQ6iCiYXZ9Kg&s=10",
+            mercedesAmg: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQgeU6t9XrOq-o80DakMvTkF-971ioloOR63w6OmSReoQ&s=10",
+            ferrariSf90: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTi2AxY-CEM-cW4V1XCwlVHMO0iMYD-pHwVNhcUhYGKew&s=10",
+            lamborghini: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSi1VRDaRT_1p18D7sPw7xtJIvDbZkD6ovEN4UTFyuBvA&s=10",
+            bugatti: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTRLLNiQHIN7IOC_pKwdiYogMb8vdZnzJFibWcxBFytuA&s=10",
+            teslaModelS: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS_SkcZ0fXpcqVjcfkI7muireNIRXYI1ze1CEq4HCAnsg&s=10",
+            teslaCybertruck: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTXGYRZrKjzuhr9SVbxreWgP2QFRqXEv5I93fJPvuLgYQ&s=10",
+            audiRs6: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ0rWxm-cfnMIV9QPtlBIXQitXSmqFC5spwTO1tFGWiEQ&s=10",
+            audiR8: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRuwkhoqG_fL_ZZBtw3YA0lO-ht5jBC36Dadu8UQA9TSQ&s=10",
+            toyotaLandCruiser: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS3bcx6kQTBF9YaGFB8pp4Z9hx6ybGVgNf0xxh1p2sh-Q&s=10",
+            toyotaSupra: "https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=1000&q=85",
+            chevroletCorvette: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcShgWwgnqC9z53u-9F3Tuw46sR3X_mLI0DDLQpBQemY0g&s=10",
+            chevroletTahoe: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS63TEAR6-g_NxhGsNTdPWdm-g7ZlpJwBimcHwqYkVFEw&s=10",
+            fordMustang: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcREQTPZ-XODaW18gQTIHWoOqpMeTT0uGGHyNs1up9w4nQ&s=10",
+            fordRaptor: "https://images.unsplash.com/photo-1551830820-330a71b99659?auto=format&fit=crop&w=1000&q=85",
+            nissanGtr: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTT-7IgkEQdUdkPE3ffdtNvaqZT3LuKXJuPuM0R0VshZw&s=10",
+            lexusLx: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQHKCK_UhcKYKEzSV7daUVg7UvXI_IlhUzPq4uhWmBWpw&s=10",
+            mclaren: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6zv1D5vtI4EPbj5sw2Xe-BlF9OxATph219NfhqKAapg&s=10",
+            rangeRover: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRxTh0-XmqBP4ODBhvHvOZMCzX5kdJ4puOD5RPtyTXAkw&s=10",
+            bydSedan: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRYJOpTkF49ClIzaTtcUbFdMUyjKQicgY517QKoMIoG3Q&s=10",
+            hyundaiIoniq: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTx5qvaN2NcCxyhMoKpjjoW3fe73P-HwIOcgrI91fVkeg&s=10",
+            rollsRoyce: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJqW5GifiRZc4czff1tMvQjZ4uzcJVBqF4Hw24_EOZ9Q&s=10"
+        };
+
+        // ==========================================
+        // 3. CORE CURATED DATABASE + MASSIVE GENERATOR
+        // ==========================================
+        const baseCars = [
+            {
+                id: 1,
+                brand: "Porsche",
+                model: "911 GT3 RS (992)",
+                year: 2025,
+                body: "Sports",
+                fuel: "Petrol",
+                hp: 525,
+                torque: "465 Nm",
+                accel: 3.2,
+                topSpeed: 296,
+                engine: "4.0L Naturally Aspirated Flat-6",
+                transmission: "7-Speed PDK Dual-Clutch",
+                drivetrain: "RWD",
+                rangeOrFuel: "13.4 L / 100 km",
+                weight: "1,450 kg",
+                price: 241300,
+                origin: "Germany",
+                image: verifiedImages.porsche911,
+                desc: {
+                    uz: "Trek uchun mo'ljallangan atmosfera dvigatelli afsonaviy sportkar. DRS aerodinamik qanoti va 9,000 ayl/min gacha aylanuvchi 6 silindrli oppozit dvigatelga ega.",
+                    ru: "Легендарный трековый спорткар с атмосферным оппозитным двигателем 4.0 л (до 9000 об/мин) и активной аэродинамикой DRS.",
+                    en: "Track-focused naturally aspirated icon featuring a high-revving 9,000 RPM 4.0L flat-six engine and active Formula 1-style DRS aerodynamics."
+                }
+            },
+            {
+                id: 2,
+                brand: "BYD",
+                model: "Han EV Flagship AWD",
+                year: 2025,
+                body: "Sedan",
+                fuel: "Electric",
+                hp: 517,
+                torque: "700 Nm",
+                accel: 3.9,
+                topSpeed: 185,
+                engine: "Dual Permanent Magnet Synchronous Motors",
+                transmission: "1-Speed Direct Drive",
+                drivetrain: "AWD",
+                rangeOrFuel: "610 km (CLTC) / 85.4 kWh Blade",
+                weight: "2,250 kg",
+                price: 38500,
+                origin: "China",
+                image: verifiedImages.bydSedan,
+                desc: {
+                    uz: "BYD kompaniyasining Blade Battery texnologiyasiga ega flagman elektr sedani. Yuqori xavfsizlik, hashamatli Nappa charm salon va tez dinamikani taqdim etadi.",
+                    ru: "Флагманский электрический седан BYD с ультрабезопасной батареей Blade Battery, полным приводом и роскошным салоном из кожи Nappa.",
+                    en: "BYD's flagship electric luxury sedan powered by ultra-safe Blade Battery technology, dual-motor AWD, and executive Nappa leather interior."
+                }
+            },
+            {
+                id: 3,
+                brand: "BMW",
+                model: "M5 Competition (G90)",
+                year: 2025,
+                body: "Sedan",
+                fuel: "Hybrid",
+                hp: 727,
+                torque: "1,000 Nm",
+                accel: 3.5,
+                topSpeed: 305,
+                engine: "4.4L M TwinPower Turbo V8 + Electric Motor",
+                transmission: "8-Speed M Steptronic",
+                drivetrain: "M xDrive AWD",
+                rangeOrFuel: "69 km EV / 1.7 L/100km",
+                weight: "2,435 kg",
+                price: 121900,
+                origin: "Germany",
+                image: verifiedImages.bmwM5,
+                desc: {
+                    uz: "Yangi avlod G90 BMW M5 birinchi marta gibrid V8 kuch qurilmasi bilan jihozlandi. 727 ot kuchi va 1000 Nm moment biznes-sedanni superkarga aylantiradi.",
+                    ru: "Новое поколение BMW M5 G90 впервые оснащено гибридной силовой установкой V8 мощностью 727 л.с. и крутящим моментом 1000 Нм.",
+                    en: "The new-generation G90 BMW M5 pairs a 4.4L twin-turbo V8 with an electric motor to unleash 727 HP and 1,000 Nm of instant torque."
+                }
+            },
+            {
+                id: 4,
+                brand: "Mercedes-Benz",
+                model: "AMG G 63 (W465)",
+                year: 2025,
+                body: "SUV",
+                fuel: "Hybrid",
+                hp: 605,
+                torque: "850 Nm",
+                accel: 4.3,
+                topSpeed: 240,
+                engine: "4.0L V8 Biturbo + 48V Mild-Hybrid",
+                transmission: "AMG SPEEDSHIFT TCT 9G",
+                drivetrain: "4MATIC Permanent AWD",
+                rangeOrFuel: "14.7 L / 100 km",
+                weight: "2,640 kg",
+                price: 186100,
+                origin: "Germany",
+                image: verifiedImages.mercedesG,
+                desc: {
+                    uz: "Afsonaviy Geländewagenning eng kuchli talqini. Uchta differensial blokirovka va AMG Active Ride Control podveskasi bilan har qanday yo'lsizlikni zabt etadi.",
+                    ru: "Легендарный внедорожник Гелендваген с 4.0-литровым V8 Biturbo, тремя блокировками дифференциалов и подвеской AMG Active Ride Control.",
+                    en: "The iconic luxury off-roader upgraded with a 48V mild-hybrid V8 Biturbo, three locking differentials, and AMG Active Ride Control."
+                }
+            },
+            {
+                id: 5,
+                brand: "Ferrari",
+                model: "SF90 Stradale Assetto Fiorano",
+                year: 2024,
+                body: "Hypercar",
+                fuel: "Hybrid",
+                hp: 1000,
+                torque: "800 Nm",
+                accel: 2.5,
+                topSpeed: 340,
+                engine: "4.0L Twin-Turbo V8 + 3 Electric Motors",
+                transmission: "8-Speed F1 Dual-Clutch",
+                drivetrain: "e-4WD AWD",
+                rangeOrFuel: "25 km EV / 6.1 L/100km",
+                weight: "1,570 kg",
+                price: 524800,
+                origin: "Italy",
+                image: verifiedImages.ferrariSf90,
+                desc: {
+                    uz: "Ferrari tarixidagi ilk seriyali plug-in gibrid giperkar. 1000 ot kuchi va uchta elektr motor yordamida 100 km/soat tezlikka atigi 2.5 soniyada erishadi.",
+                    ru: "Первый серийный подключаемый гибридный гиперкар Ferrari мощностью 1000 л.с., разгоняющийся до 100 км/ч за невероятные 2.5 секунды.",
+                    en: "Ferrari's first series-production plug-in hybrid hypercar delivering 1,000 CV across a twin-turbo V8 and three electric motors."
+                }
+            },
+            {
+                id: 6,
+                brand: "Tesla",
+                model: "Model S Plaid",
+                year: 2025,
+                body: "Sedan",
+                fuel: "Electric",
+                hp: 1020,
+                torque: "1,420 Nm",
+                accel: 2.1,
+                topSpeed: 322,
+                engine: "Tri-Motor Carbon-Sleeved AWD",
+                transmission: "1-Speed Direct Drive",
+                drivetrain: "Tri-Motor AWD",
+                rangeOrFuel: "637 km (EPA) / 100 kWh",
+                weight: "2,162 kg",
+                price: 89990,
+                origin: "USA",
+                image: verifiedImages.teslaModelS,
+                desc: {
+                    uz: "Uchta uglerod qobiqli elektr motorga ega dunyodagi eng tez seriyali sedanlardan biri. 1020 ot kuchi va bir quvvatlashda 637 km masofa.",
+                    ru: "Один из самых быстрых серийных седанов в мире с тремя электромоторами мощностью 1020 л.с. и запасом хода 637 км.",
+                    en: "Equipped with three carbon-sleeved rotors producing 1,020 HP, achieving 0-100 km/h in 2.1 seconds with a 637 km range."
+                }
+            },
+            {
+                id: 7,
+                brand: "Lamborghini",
+                model: "Revuelto V12 HPEV",
+                year: 2025,
+                body: "Hypercar",
+                fuel: "Hybrid",
+                hp: 1015,
+                torque: "1,062 Nm",
+                accel: 2.5,
+                topSpeed: 350,
+                engine: "6.5L Naturally Aspirated V12 + 3 E-Motors",
+                transmission: "8-Speed Dual-Clutch Transverse",
+                drivetrain: "AWD",
+                rangeOrFuel: "10 km EV / 11.8 L/100km",
+                weight: "1,772 kg",
+                price: 608358,
+                origin: "Italy",
+                image: verifiedImages.lamborghini,
+                desc: {
+                    uz: "Aventador vorisi bo'lgan birinchi V12 gibrid giperkar. 6.5 litrli atmosfera V12 dvigateli 9,500 ayl/min gacha ishlaydi va 1015 ot kuchini beradi.",
+                    ru: "Преемник Aventador — первый гибридный гиперкар V12 HPEV мощностью 1015 л.с. и максимальной скоростью свыше 350 км/ч.",
+                    en: "Successor to the Aventador, combining a screaming 6.5L naturally aspirated V12 with three electric motors for 1,015 HP."
+                }
+            },
+            {
+                id: 8,
+                brand: "Toyota",
+                model: "Land Cruiser 300 GR Sport",
+                year: 2025,
+                body: "SUV",
+                fuel: "Petrol",
+                hp: 415,
+                torque: "650 Nm",
+                accel: 6.7,
+                topSpeed: 210,
+                engine: "3.5L V6 Twin-Turbo (V35A-FTS)",
+                transmission: "10-Speed Direct Shift Automatic",
+                drivetrain: "Full-Time 4WD + 3 Diff Locks",
+                rangeOrFuel: "12.1 L / 100 km",
+                weight: "2,580 kg",
+                price: 92500,
+                origin: "Japan",
+                image: verifiedImages.toyotaLandCruiser,
+                desc: {
+                    uz: "Ishonchlilik va yo'lsizlik qiroli. E-KDSS elektron stabilizator tizimi va 3.5 litrli twin-turbo V6 dvigateli bilan har qanday sharoitga tayyor.",
+                    ru: "Король надежности и бездорожья с системой стабилизации E-KDSS, тремя блокировками дифференциалов и 3.5-литровым V6 Twin-Turbo.",
+                    en: "The benchmark of off-road durability featuring E-KDSS suspension, triple differential locks, and a 415 HP twin-turbo V6."
+                }
+            },
+            {
+                id: 9,
+                brand: "Chevrolet",
+                model: "Corvette Z06 (C8)",
+                year: 2025,
+                body: "Sports",
+                fuel: "Petrol",
+                hp: 670,
+                torque: "623 Nm",
+                accel: 2.6,
+                topSpeed: 314,
+                engine: "5.5L LT6 Flat-Plane Crank V8",
+                transmission: "8-Speed Tremec Dual-Clutch",
+                drivetrain: "RWD",
+                rangeOrFuel: "15.6 L / 100 km",
+                weight: "1,561 kg",
+                price: 114395,
+                origin: "USA",
+                image: verifiedImages.chevroletCorvette,
+                desc: {
+                    uz: "Dunyodagi eng kuchli atmosfera V8 dvigateliga ega o'rta motorli Amerika superkari. 8,600 ayl/min gacha aylanuvchi LT6 dvigateli bilan jihozlangan.",
+                    ru: "Среднемоторный американский суперкар с самым мощным в мире атмосферным серийным V8 (670 л.с. при 8600 об/мин).",
+                    en: "Mid-engine American exotic housing the world's most powerful naturally aspirated production V8, screaming to 8,600 RPM."
+                }
+            },
+            {
+                id: 10,
+                brand: "Audi",
+                model: "RS6 Avant Performance",
+                year: 2025,
+                body: "Luxury",
+                fuel: "Petrol",
+                hp: 630,
+                torque: "850 Nm",
+                accel: 3.4,
+                topSpeed: 305,
+                engine: "4.0L TFSI Twin-Turbo V8",
+                transmission: "8-Speed Tiptronic",
+                drivetrain: "quattro Permanent AWD",
+                rangeOrFuel: "12.5 L / 100 km",
+                weight: "2,090 kg",
+                price: 126895,
+                origin: "Germany",
+                image: verifiedImages.audiRs6,
+                desc: {
+                    uz: "Oilaviy universal amaliyligi va superkar tezligini birlashtirgan afsonaviy quattro avtomobili. Keng yukxona va 630 ot kuchiga ega.",
+                    ru: "Легендарный спортивный универсал, сочетающий семейную практичность с динамикой суперкара (0-100 км/ч за 3.4 секунды).",
+                    en: "The ultimate high-performance sport wagon blending everyday family utility with 630 HP twin-turbo V8 quattro ferocity."
+                }
+            },
+            {
+                id: 11,
+                brand: "Bugatti",
+                model: "Chiron Super Sport 300+",
+                year: 2023,
+                body: "Hypercar",
+                fuel: "Petrol",
+                hp: 1600,
+                torque: "1,600 Nm",
+                accel: 2.4,
+                topSpeed: 440,
+                engine: "8.0L Quad-Turbocharged W16",
+                transmission: "7-Speed DSG Dual-Clutch",
+                drivetrain: "AWD",
+                rangeOrFuel: "21.5 L / 100 km",
+                weight: "1,978 kg",
+                price: 3900000,
+                origin: "France",
+                image: verifiedImages.bugatti,
+                desc: {
+                    uz: "Muhandislik san'atining cho'qqisi. 8.0 litrli 4 turbinali W16 dvigateli 1600 ot kuchini ishlab chiqaradi va 440 km/soat tezlikka chiqa oladi.",
+                    ru: "Вершина инженерного искусства: 8.0-литровый W16 с четырьмя турбинами мощностью 1600 л.с. и максимальной скоростью 440 км/ч.",
+                    en: "Pinnacle of automotive hyper-engineering with a quad-turbo 8.0L W16 producing 1,600 HP and a top speed of 440 km/h."
+                }
+            },
+            {
+                id: 12,
+                brand: "Lexus",
+                model: "LX 600 VIP Executive",
+                year: 2025,
+                body: "SUV",
+                fuel: "Petrol",
+                hp: 415,
+                torque: "650 Nm",
+                accel: 6.9,
+                topSpeed: 210,
+                engine: "3.5L Twin-Turbo V6",
+                transmission: "10-Speed Direct-Shift",
+                drivetrain: "Full-Time 4WD",
+                rangeOrFuel: "11.9 L / 100 km",
+                weight: "2,665 kg",
+                price: 134490,
+                origin: "Japan",
+                image: verifiedImages.lexusLx,
+                desc: {
+                    uz: "Yapon hashamati va o'ta yuqori qulaylik timsoli. VIP komplektatsiyasida orqa yo'lovchilar uchun massajli alohida kreslolar va Mark Levinson audiotizimi mavjud.",
+                    ru: "Воплощение японской роскоши и комфорта с раздельными креслами VIP-класса, массажем и аудиосистемой Mark Levinson на 25 динамиков.",
+                    en: "Flagship Japanese luxury SUV featuring 4-seat VIP executive lounge seating, Takumi craftsmanship, and 25-speaker Mark Levinson audio."
+                }
+            },
+            {
+                id: 13,
+                brand: "Chevrolet",
+                model: "Tahoe High Country 6.2 V8",
+                year: 2025,
+                body: "SUV",
+                fuel: "Petrol",
+                hp: 426,
+                torque: "624 Nm",
+                accel: 6.5,
+                topSpeed: 195,
+                engine: "6.2L EcoTec3 V8",
+                transmission: "10-Speed Automatic",
+                drivetrain: "4WD + Magnetic Ride Control",
+                rangeOrFuel: "14.2 L / 100 km",
+                weight: "2,650 kg",
+                price: 82500,
+                origin: "USA",
+                image: verifiedImages.chevroletTahoe,
+                desc: {
+                    uz: "O'zbekiston va AQSH bozorida o'ta mashhur to'liq o'lchamli yo'ltanlamas. Magnetic Ride Control pnevmopodveskasi va keng 7 o'rinli salonga ega.",
+                    ru: "Полноразмерный рамный внедорожник с легендарным 6.2-литровым V8, адаптивной пневмоподвеской Magnetic Ride и 7-местным салоном.",
+                    en: "Full-size body-on-frame American SUV equipped with a 6.2L V8, Air Ride Adaptive Suspension, and spacious 3-row seating."
+                }
+            },
+            {
+                id: 14,
+                brand: "Ford",
+                model: "F-150 Raptor R",
+                year: 2025,
+                body: "Pickup",
+                fuel: "Petrol",
+                hp: 720,
+                torque: "868 Nm",
+                accel: 3.7,
+                topSpeed: 185,
+                engine: "5.2L Supercharged Predator V8",
+                transmission: "10-Speed SelectShift",
+                drivetrain: "4WD + FOX Live Valve",
+                rangeOrFuel: "18.8 L / 100 km",
+                weight: "2,700 kg",
+                price: 112500,
+                origin: "USA",
+                image: verifiedImages.fordRaptor,
+                desc: {
+                    uz: "Cho'l poygalari uchun yaratilgan eng kuchli seriyali pikap. 37 dyuymli shinalar va FOX Dual Live Valve amortizatorlari bilan jihozlangan.",
+                    ru: "Самый мощный серийный пикап для пустынного бездорожья с компрессорным V8 на 720 л.с., 37-дюймовыми шинами и подвеской FOX.",
+                    en: "Baja-bred super-truck powered by a 720 HP supercharged 5.2L V8, 37-inch tires, and FOX Dual Live Valve shocks."
+                }
+            },
+            {
+                id: 15,
+                brand: "Porsche",
+                model: "Taycan Turbo GT",
+                year: 2025,
+                body: "Sports",
+                fuel: "Electric",
+                hp: 1034,
+                torque: "1,340 Nm",
+                accel: 2.2,
+                topSpeed: 305,
+                engine: "Dual Synchronous Motors + Silicon Carbide Inverter",
+                transmission: "2-Speed Rear / 1-Speed Front",
+                drivetrain: "AWD",
+                rangeOrFuel: "555 km (WLTP) / 105 kWh",
+                weight: "2,220 kg",
+                price: 231995,
+                origin: "Germany",
+                image: verifiedImages.porscheTaycan,
+                desc: {
+                    uz: "Nyurburgring rekordchisi bo'lgan eng kuchli elektr Porsche. Attack Mode rejimida 1034 ot kuchini taqdim etadi va 800V arxitekturada o'ta tez quvvatlanadi.",
+                    ru: "Рекордсмен Нюрбургринга — самый мощный серийный электрический Porsche мощностью до 1034 л.с. в режиме Attack Mode.",
+                    en: "Nürburgring record-holding electric Porsche delivering up to 1,034 HP with Attack Mode and ultra-fast 800V charging."
+                }
+            },
+            {
+                id: 16,
+                brand: "Rolls-Royce",
+                model: "Spectre Ultra-Luxury EV",
+                year: 2025,
+                body: "Luxury",
+                fuel: "Electric",
+                hp: 585,
+                torque: "900 Nm",
+                accel: 4.5,
+                topSpeed: 250,
+                engine: "Dual Separately Excited Synchronous Motors",
+                transmission: "1-Speed Direct Drive",
+                drivetrain: "AWD",
+                rangeOrFuel: "530 km (WLTP) / 102 kWh",
+                weight: "2,890 kg",
+                price: 422750,
+                origin: "United Kingdom",
+                image: verifiedImages.rollsRoyce,
+                desc: {
+                    uz: "Rolls-Royce tarixidagi birinchi to'liq elektr super-kupe. 'Uchar gilam' yumshoqligidagi Planar podveskasi va Yulduzli osmon (Starlight) eshiklariga ega.",
+                    ru: "Первое полностью электрическое суперкупе Rolls-Royce с фирменной плавностью хода 'ковер-самолет' и звездным небом на дверях.",
+                    en: "The marque's first all-electric ultra-luxury super coupé featuring Planar suspension and 4,796 illuminated Starlight door stars."
+                }
+            }
+        ];
+
+        // Procedural expansion templates to create a realistic deep catalog representing thousands of trims/years
+        const expansionTemplates = [
+            { brand: "Mercedes-Benz", model: "AMG GT 63 S E Performance", year: 2025, body: "Sports", fuel: "Hybrid", hp: 843, torque: "1,400 Nm", accel: 2.9, topSpeed: 316, engine: "4.0L V8 Biturbo + Rear E-Motor", transmission: "9-Speed AMG SPEEDSHIFT", drivetrain: "4MATIC+ AWD", rangeOrFuel: "12 km EV / 8.2 L/100km", weight: "2,380 kg", price: 196500, origin: "Germany", image: verifiedImages.mercedesAmg },
+            { brand: "BMW", model: "X7 M60i xDrive", year: 2025, body: "SUV", fuel: "Hybrid", hp: 530, torque: "750 Nm", accel: 4.7, topSpeed: 250, engine: "4.4L M TwinPower Turbo V8", transmission: "8-Speed Sport Automatic", drivetrain: "xDrive AWD", rangeOrFuel: "12.9 L / 100 km", weight: "2,675 kg", price: 111900, origin: "Germany", image: verifiedImages.bmwX7 },
+            { brand: "McLaren", model: "750S Coupe", year: 2025, body: "Hypercar", fuel: "Petrol", hp: 750, torque: "800 Nm", accel: 2.8, topSpeed: 332, engine: "4.0L Twin-Turbo V8 (M840T)", transmission: "7-Speed SSG", drivetrain: "RWD", rangeOrFuel: "12.2 L / 100 km", weight: "1,389 kg", price: 324000, origin: "United Kingdom", image: verifiedImages.mclaren },
+            { brand: "Land Rover", model: "Range Rover SV Autobiography", year: 2025, body: "Luxury", fuel: "Hybrid", hp: 615, torque: "750 Nm", accel: 4.5, topSpeed: 261, engine: "4.4L Twin-Turbo V8 Mild-Hybrid", transmission: "8-Speed ZF Automatic", drivetrain: "AWD", rangeOrFuel: "11.8 L / 100 km", weight: "2,710 kg", price: 234000, origin: "United Kingdom", image: verifiedImages.rangeRover },
+            { brand: "Nissan", model: "GT-R NISMO (R35 Final Edition)", year: 2024, body: "Sports", fuel: "Petrol", hp: 600, torque: "652 Nm", accel: 2.7, topSpeed: 315, engine: "3.8L Hand-Built VR38DETT V6", transmission: "6-Speed Dual-Clutch", drivetrain: "ATTESA E-TS AWD", rangeOrFuel: "14.3 L / 100 km", weight: "1,725 kg", price: 222885, origin: "Japan", image: verifiedImages.nissanGtr },
+            { brand: "Toyota", model: "GR Supra 3.0 Premium", year: 2025, body: "Sports", fuel: "Petrol", hp: 387, torque: "500 Nm", accel: 4.1, topSpeed: 250, engine: "3.0L Turbocharged Inline-6", transmission: "6-Speed Intelligent Manual", drivetrain: "RWD", rangeOrFuel: "8.8 L / 100 km", weight: "1,520 kg", price: 56250, origin: "Japan", image: verifiedImages.toyotaSupra },
+            { brand: "Ford", model: "Mustang Dark Horse 5.0", year: 2025, body: "Sports", fuel: "Petrol", hp: 507, torque: "567 Nm", accel: 4.1, topSpeed: 270, engine: "5.0L Gen-4 Coyote V8", transmission: "6-Speed TREMEC Manual", drivetrain: "RWD", rangeOrFuel: "13.8 L / 100 km", weight: "1,790 kg", price: 63280, origin: "USA", image: verifiedImages.fordMustang },
+            { brand: "Audi", model: "R8 V10 GT RWD", year: 2024, body: "Sports", fuel: "Petrol", hp: 620, torque: "565 Nm", accel: 3.4, topSpeed: 320, engine: "5.2L Naturally Aspirated FSI V10", transmission: "7-Speed S tronic", drivetrain: "RWD", rangeOrFuel: "14.9 L / 100 km", weight: "1,570 kg", price: 251395, origin: "Germany", image: verifiedImages.audiR8 },
+            { brand: "Tesla", model: "Cybertruck Cyberbeast", year: 2025, body: "Pickup", fuel: "Electric", hp: 845, torque: "1,396 Nm", accel: 2.7, topSpeed: 209, engine: "Tri-Motor Steer-by-Wire AWD", transmission: "1-Speed Direct Drive", drivetrain: "AWD", rangeOrFuel: "515 km (EPA) / 123 kWh", weight: "3,104 kg", price: 99990, origin: "USA", image: verifiedImages.teslaCybertruck },
+            { brand: "Hyundai", model: "IONIQ 5 N Performance", year: 2025, body: "SUV", fuel: "Electric", hp: 650, torque: "770 Nm", accel: 3.4, topSpeed: 260, engine: "Dual High-RPM Motors + N Grin Boost", transmission: "N e-Shift Simulated 8-Speed", drivetrain: "AWD", rangeOrFuel: "448 km (WLTP) / 84 kWh", weight: "2,230 kg", price: 66100, origin: "South Korea", image: verifiedImages.hyundaiIoniq }
+        ];
+
+        // Build complete working database (26 distinct core vehicles + generated trim variations for deep browsing)
+        let carsDatabase = [...baseCars];
+        expansionTemplates.forEach((item, idx) => {
+            carsDatabase.push({
+                ...item,
+                id: 17 + idx,
+                desc: {
+                    uz: `${item.brand} ${item.model} (${item.year}) — ${item.hp} ot kuchiga ega zamonaviy ${item.body.toLowerCase()} modeli. 0-100 km/soat tezlanish ${item.accel} soniyani tashkil etadi.`,
+                    ru: `${item.brand} ${item.model} (${item.year}) — современный ${item.body.toLowerCase()} мощностью ${item.hp} л.с. Разгон от 0 до 100 км/ч занимает всего ${item.accel} секунды.`,
+                    en: `${item.brand} ${item.model} (${item.year}) is a high-precision ${item.body.toLowerCase()} delivering ${item.hp} HP and a 0-100 km/h sprint in ${item.accel} seconds.`
+                }
+            });
+        });
+
+        // Generate additional trim editions so users can keep loading more models
+        const trimSuffixes = ["Black Edition", "Carbon Package", "Track Spec", "Executive Trim", "Long Range", "Signature Series"];
+        let nextId = 100;
+        for (let round = 0; round < 3; round++) {
+            baseCars.slice(0, 12).forEach((car, i) => {
+                const suffix = trimSuffixes[(round + i) % trimSuffixes.length];
+                const yearMod = 2023 + (round % 3);
+                const hpMod = car.hp + (round * 15);
+                const priceMod = Math.round(car.price * (1 + (round + 1) * 0.06));
+                carsDatabase.push({
+                    ...car,
+                    id: nextId++,
+                    model: `${car.model} — ${suffix}`,
+                    year: yearMod,
+                    hp: hpMod,
+                    price: priceMod
+                });
+            });
+        }
+
+        // ==========================================
+        // 4. APPLICATION STATE
+        // ==========================================
+        let currentLang = 'uz';
+        let selectedBrand = 'ALL';
+        let searchQuery = '';
+        let showFavoritesOnly = false;
+        let favorites = JSON.parse(localStorage.getItem('autoworld_favs') || '[]');
+        let compareList = JSON.parse(localStorage.getItem('autoworld_compare') || '[]');
+        let visibleLimit = 12;
+
+        // ==========================================
+        // 5. INITIALIZATION & THEME / LANGUAGE LOGIC
+        // ==========================================
+        window.addEventListener('DOMContentLoaded', () => {
+            // Check saved theme or system preference
+            const savedTheme = localStorage.getItem('autoworld_theme');
+            if (savedTheme === 'light') {
+                document.documentElement.classList.remove('dark');
+            } else {
+                document.documentElement.classList.add('dark');
+            }
+            updateThemeUI();
+
+            // Render brand strip, badges, and initial grid
+            renderBrandStrip();
+            updateBadges();
+            setLanguage('uz');
+        });
+
+        function toggleTheme() {
+            const htmlEl = document.documentElement;
+            const isDark = htmlEl.classList.toggle('dark');
+            localStorage.setItem('autoworld_theme', isDark ? 'dark' : 'light');
+            updateThemeUI();
+        }
+
+        function updateThemeUI() {
+            const isDark = document.documentElement.classList.contains('dark');
+            const icon = document.getElementById('themeIcon');
+            const label = document.getElementById('themeLabel');
+            if (isDark) {
+                icon.className = 'fa-solid fa-moon text-sm';
+                label.textContent = translations[currentLang].night;
+            } else {
+                icon.className = 'fa-solid fa-sun text-sm';
+                label.textContent = translations[currentLang].day;
+            }
+        }
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            document.documentElement.lang = lang;
+
+            // Update active language button styling
+            ['uz', 'ru', 'en'].forEach(l => {
+                const btn = document.getElementById(`lang-${l}`);
+                if (l === lang) {
+                    btn.className = 'lang-btn px-2 sm:px-2.5 py-1 rounded-lg text-xs font-bold transition-all bg-blue-600 text-white shadow-sm';
+                } else {
+                    btn.className = 'lang-btn px-2 sm:px-2.5 py-1 rounded-lg text-xs font-bold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white';
+                }
+            });
+
+            // Translate all static DOM elements with data-i18n
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang][key]) {
+                    if (key === 'heroTitle') {
+                        el.innerHTML = translations[lang][key];
+                    } else {
+                        el.textContent = translations[lang][key];
+                    }
+                }
+            });
+
+            updateThemeUI();
+            renderBrandStrip();
+            applyFilters();
+        }
+
+        // ==========================================
+        // 6. BRAND STRIP & FILTERING LOGIC
+        // ==========================================
+        function renderBrandStrip() {
+            const brands = ['ALL', ...new Set(carsDatabase.map(c => c.brand))];
+            const container = document.getElementById('brandPillsContainer');
+            container.innerHTML = brands.map(brand => {
+                const isActive = selectedBrand === brand;
+                const label = brand === 'ALL' ? translations[currentLang].allBrands : brand;
+                return `
+                    <button onclick="selectBrand('${brand}')" class="shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${
+                        isActive
+                            ? 'bg-blue-600 text-white shadow-md shadow-blue-600/25'
+                            : 'bg-slate-100 hover:bg-slate-200 dark:bg-slate-800/80 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300'
+                    }">
+                        ${label}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectBrand(brand) {
+            selectedBrand = brand;
+            visibleLimit = 12;
+            renderBrandStrip();
+            applyFilters();
+        }
+
+        function syncSearch(val) {
+            searchQuery = val.trim().toLowerCase();
+            const topInput = document.getElementById('topSearchInput');
+            const mobInput = document.getElementById('mobileSearchInput');
+            if (topInput && topInput.value !== val) topInput.value = val;
+            if (mobInput && mobInput.value !== val) mobInput.value = val;
+            applyFilters();
+        }
+
+        function updatePriceLabel(val) {
+            document.getElementById('priceRangeValue').textContent = '$' + Number(val).toLocaleString('en-US');
+        }
+
+        function quickFilterCategory(category) {
+            resetAllFilters(false);
+            if (category === 'Electric') {
+                document.getElementById('fuelFilter').value = 'Electric';
+            } else if (category === 'Hypercar') {
+                document.getElementById('bodyFilter').value = 'Hypercar';
+            }
+            applyFilters();
+            document.getElementById('catalogSection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function toggleFavoritesFilter() {
+            showFavoritesOnly = !showFavoritesOnly;
+            const btn = document.getElementById('favHeaderBtn');
+            const icon = document.getElementById('favHeaderIcon');
+            if (showFavoritesOnly) {
+                btn.classList.add('ring-2', 'ring-rose-500', 'bg-rose-500/10');
+                icon.className = 'fa-solid fa-heart text-rose-500 text-base sm:text-lg';
+            } else {
+                btn.classList.remove('ring-2', 'ring-rose-500', 'bg-rose-500/10');
+                icon.className = 'fa-regular fa-heart text-base sm:text-lg';
+            }
+            applyFilters();
+        }
+
+        function resetAllFilters(shouldRender = true) {
+            selectedBrand = 'ALL';
+            searchQuery = '';
+            showFavoritesOnly = false;
+            visibleLimit = 12;
+            document.getElementById('topSearchInput').value = '';
+            document.getElementById('mobileSearchInput').value = '';
+            document.getElementById('bodyFilter').value = 'ALL';
+            document.getElementById('fuelFilter').value = 'ALL';
+            document.getElementById('priceFilter').value = 4000000;
+            updatePriceLabel(4000000);
+            document.getElementById('sortFilter').value = 'featured';
+
+            const btn = document.getElementById('favHeaderBtn');
+            const icon = document.getElementById('favHeaderIcon');
+            btn.classList.remove('ring-2', 'ring-rose-500', 'bg-rose-500/10');
+            icon.className = 'fa-regular fa-heart text-base sm:text-lg';
+
+            renderBrandStrip();
+            if (shouldRender) applyFilters();
+        }
+
+        function getFilteredCars() {
+            const bodyVal = document.getElementById('bodyFilter').value;
+            const fuelVal = document.getElementById('fuelFilter').value;
+            const maxPrice = Number(document.getElementById('priceFilter').value);
+            const sortVal = document.getElementById('sortFilter').value;
+
+            let filtered = carsDatabase.filter(car => {
+                if (showFavoritesOnly && !favorites.includes(car.id)) return false;
+                if (selectedBrand !== 'ALL' && car.brand !== selectedBrand) return false;
+                if (bodyVal !== 'ALL' && car.body !== bodyVal) return false;
+                if (fuelVal !== 'ALL' && car.fuel !== fuelVal) return false;
+                if (car.price > maxPrice) return false;
+                if (searchQuery) {
+                    const hay = `${car.brand} ${car.model} ${car.engine} ${car.body} ${car.fuel} ${car.year}`.toLowerCase();
+                    if (!hay.includes(searchQuery)) return false;
+                }
+                return true;
+            });
+
+            // Sorting
+            switch (sortVal) {
+                case 'hp-desc':
+                    filtered.sort((a, b) => b.hp - a.hp);
+                    break;
+                case 'accel-asc':
+                    filtered.sort((a, b) => a.accel - b.accel);
+                    break;
+                case 'price-asc':
+                    filtered.sort((a, b) => a.price - b.price);
+                    break;
+                case 'price-desc':
+                    filtered.sort((a, b) => b.price - a.price);
+                    break;
+                case 'year-desc':
+                    filtered.sort((a, b) => b.year - a.year);
+                    break;
+                default:
+                    filtered.sort((a, b) => a.id - b.id);
+            }
+
+            return filtered;
+        }
+
+        function applyFilters() {
+            const filtered = getFilteredCars();
+            const grid = document.getElementById('carsGrid');
+            const emptyState = document.getElementById('emptyState');
+            const loadMoreContainer = document.getElementById('loadMoreContainer');
+            const countPill = document.getElementById('resultsCountPill');
+
+            countPill.textContent = `${filtered.length} ${translations[currentLang].carsCountSuffix}`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                loadMoreContainer.classList.add('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            const toDisplay = filtered.slice(0, visibleLimit);
+
+            if (filtered.length > visibleLimit) {
+                loadMoreContainer.classList.remove('hidden');
+            } else {
+                loadMoreContainer.classList.add('hidden');
+            }
+
+            grid.innerHTML = toDisplay.map(car => createCarCardHTML(car)).join('');
+        }
+
+        function loadMoreCars() {
+            visibleLimit += 12;
+            applyFilters();
+        }
+
+        // ==========================================
+        // 7. CAR CARD RENDERING
+        // ==========================================
+        function createCarCardHTML(car) {
+            const isFav = favorites.includes(car.id);
+            const isComp = compareList.includes(car.id);
+
+            const fuelBadgeColor =
+                car.fuel === 'Electric' ? 'bg-emerald-500/90 text-white' :
+                car.fuel === 'Hybrid' ? 'bg-indigo-600/90 text-white' :
+                'bg-slate-900/80 text-white';
+
+            const fuelIcon =
+                car.fuel === 'Electric' ? 'fa-bolt' :
+                car.fuel === 'Hybrid' ? 'fa-leaf' :
+                'fa-gas-pump';
+
+            return `
+                <article class="car-card group bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl hover:border-blue-500/40 dark:hover:border-blue-500/40 transition-all duration-300 flex flex-col">
+                    <!-- Image Wrapper -->
+                    <div class="relative h-48 sm:h-52 overflow-hidden bg-slate-200 dark:bg-slate-800 cursor-pointer" onclick="openCarModal(${car.id})">
+                        <img src="${car.image}" alt="${car.brand} ${car.model}" loading="lazy" onerror="this.onerror=null; this.src='https://placehold.co/800x500/1e293b/ffffff?text=${encodeURIComponent(car.brand + ' ' + car.model)}';" class="car-card-img w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-slate-950/20"></div>
+
+                        <!-- Top Badges -->
+                        <div class="absolute top-3 left-3 flex items-center gap-1.5">
+                            <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold backdrop-blur-md ${fuelBadgeColor} flex items-center gap-1">
+                                <i class="fa-solid ${fuelIcon} text-[10px]"></i> ${car.fuel}
+                            </span>
+                            <span class="px-2 py-1 rounded-lg text-[11px] font-bold bg-white/90 dark:bg-slate-900/90 text-slate-800 dark:text-slate-200 backdrop-blur-md">
+                                ${car.year}
+                            </span>
+                        </div>
+
+                        <!-- Action Icons (Favorite & Compare) -->
+                        <div class="absolute top-3 right-3 flex items-center gap-1.5" onclick="event.stopPropagation()">
+                            <button onclick="toggleFavorite(${car.id})" class="w-8 h-8 rounded-full backdrop-blur-md flex items-center justify-center transition-all ${
+                                isFav ? 'bg-rose-500 text-white shadow-md' : 'bg-slate-900/60 hover:bg-slate-900 text-white'
+                            }" title="Favorite">
+                                <i class="${isFav ? 'fa-solid' : 'fa-regular'} fa-heart text-xs"></i>
+                            </button>
+                            <button onclick="toggleCompare(${car.id})" class="w-8 h-8 rounded-full backdrop-blur-md flex items-center justify-center transition-all ${
+                                isComp ? 'bg-blue-600 text-white shadow-md' : 'bg-slate-900/60 hover:bg-slate-900 text-white'
+                            }" title="Compare">
+                                <i class="fa-solid ${isComp ? 'fa-check' : 'fa-plus'} text-xs"></i>
+                            </button>
+                        </div>
+
+                        <!-- Bottom Price & Body Tag -->
+                        <div class="absolute bottom-3 left-3.5 right-3.5 flex items-center justify-between text-white">
+                            <span class="text-xs font-semibold text-slate-200">${car.body}</span>
+                            <span class="font-display font-extrabold text-base sm:text-lg tracking-tight">$${car.price.toLocaleString('en-US')}</span>
+                        </div>
+                    </div>
+
+                    <!-- Card Body -->
+                    <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 mb-0.5">${car.brand}</div>
+                            <h3 onclick="openCarModal(${car.id})" class="cursor-pointer font-display font-bold text-base sm:text-lg text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-1">
+                                ${car.model}
+                            </h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-1">${car.engine}</p>
+                        </div>
+
+                        <!-- Key Performance Metrics -->
+                        <div class="grid grid-cols-3 gap-2 my-4 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-100 dark:border-slate-800 text-center">
+                            <div>
+                                <span class="block text-[10px] uppercase text-slate-400 font-semibold">${translations[currentLang].power}</span>
+                                <span class="font-bold text-xs sm:text-sm text-slate-800 dark:text-slate-100">${car.hp} HP</span>
+                            </div>
+                            <div class="border-x border-slate-200 dark:border-slate-700">
+                                <span class="block text-[10px] uppercase text-slate-400 font-semibold">0-100 km/h</span>
+                                <span class="font-bold text-xs sm:text-sm text-blue-600 dark:text-blue-400">${car.accel} s</span>
+                            </div>
+                            <div>
+                                <span class="block text-[10px] uppercase text-slate-400 font-semibold">${translations[currentLang].topSpeed}</span>
+                                <span class="font-bold text-xs sm:text-sm text-slate-800 dark:text-slate-100">${car.topSpeed} km/h</span>
+                            </div>
+                        </div>
+
+                        <!-- Details CTA -->
+                        <button onclick="openCarModal(${car.id})" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-blue-600 dark:bg-slate-800 dark:hover:bg-blue-600 text-slate-800 hover:text-white dark:text-slate-200 dark:hover:text-white font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-2">
+                            <span>${translations[currentLang].detailsBtn}</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </button>
+                    </div>
+                </article>
+            `;
+        }
+
+        // ==========================================
+        // 8. CAR DETAILS MODAL
+        // ==========================================
+        function openCarModal(carId) {
+            const car = carsDatabase.find(c => c.id === carId);
+            if (!car) return;
+
+            const t = translations[currentLang];
+            const isComp = compareList.includes(car.id);
+            const isFav = favorites.includes(car.id);
+
+            const content = `
+                <div class="grid grid-cols-1 lg:grid-cols-12">
+                    <!-- Left Image & Highlights -->
+                    <div class="lg:col-span-6 relative bg-slate-950 min-h-[260px] sm:min-h-[360px]">
+                        <img src="${car.image}" alt="${car.brand} ${car.model}" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/30 to-transparent"></div>
+                        <div class="absolute bottom-5 left-5 right-5 text-white">
+                            <div class="flex items-center gap-2 mb-1.5">
+                                <span class="px-2.5 py-0.5 rounded-md bg-blue-600 text-xs font-bold uppercase">${car.brand}</span>
+                                <span class="px-2.5 py-0.5 rounded-md bg-white/15 backdrop-blur-md text-xs font-semibold">${car.origin} • ${car.year}</span>
+                            </div>
+                            <h2 class="font-display font-extrabold text-2xl sm:text-3xl leading-tight">${car.model}</h2>
+                            <div class="mt-2 font-display font-extrabold text-2xl text-emerald-400">$${car.price.toLocaleString('en-US')}</div>
+                        </div>
+                    </div>
+
+                    <!-- Right Technical Specification Sheet -->
+                    <div class="lg:col-span-6 p-5 sm:p-7 max-h-[82vh] overflow-y-auto">
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
+                            ${car.desc[currentLang]}
+                        </p>
+
+                        <!-- Top 3 Performance Cards -->
+                        <div class="grid grid-cols-3 gap-2.5 mb-5">
+                            <div class="p-3 rounded-2xl bg-blue-600/10 dark:bg-blue-500/15 border border-blue-500/20 text-center">
+                                <div class="text-[11px] font-semibold text-blue-700 dark:text-blue-300">${t.power}</div>
+                                <div class="font-display font-extrabold text-lg sm:text-xl text-slate-900 dark:text-white">${car.hp} HP</div>
+                            </div>
+                            <div class="p-3 rounded-2xl bg-emerald-600/10 dark:bg-emerald-500/15 border border-emerald-500/20 text-center">
+                                <div class="text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">0-100 km/h</div>
+                                <div class="font-display font-extrabold text-lg sm:text-xl text-slate-900 dark:text-white">${car.accel} s</div>
+                            </div>
+                            <div class="p-3 rounded-2xl bg-amber-500/10 dark:bg-amber-500/15 border border-amber-500/20 text-center">
+                                <div class="text-[11px] font-semibold text-amber-700 dark:text-amber-300">${t.topSpeed}</div>
+                                <div class="font-display font-extrabold text-lg sm:text-xl text-slate-900 dark:text-white">${car.topSpeed} km/h</div>
+                            </div>
+                        </div>
+
+                        <!-- Full Spec Table -->
+                        <div class="divide-y divide-slate-200 dark:divide-slate-800 text-xs sm:text-sm border-y border-slate-200 dark:border-slate-800 mb-6">
+                            <div class="py-2.5 flex justify-between gap-4">
+                                <span class="text-slate-500 dark:text-slate-400 font-medium">${t.engine}</span>
+                                <span class="font-bold text-slate-900 dark:text-white text-right">${car.engine}</span>
+                            </div>
+                            <div class="py-2.5 flex justify-between gap-4">
+                                <span class="text-slate-500 dark:text-slate-400 font-medium">${t.torque}</span>
+                                <span class="font-bold text-slate-900 dark:text-white text-right">${car.torque}</span>
+                            </div>
+                            <div class="py-2.5 flex justify-between gap-4">
+                                <span class="text-slate-500 dark:text-slate-400 font-medium">${t.transmission}</span>
+                                <span class="font-bold text-slate-900 dark:text-white text-right">${car.transmission}</span>
+                            </div>
+                            <div class="py-2.5 flex justify-between gap-4">
+                                <span class="text-slate-500 dark:text-slate-400 font-medium">${t.drivetrain}</span>
+                                <span class="font-bold text-slate-900 dark:text-white text-right">${car.drivetrain}</span>
+                            </div>
+                            <div class="py-2.5 flex justify-between gap-4">
+                                <span class="text-slate-500 dark:text-slate-400 font-medium">${t.rangeOrFuel}</span>
+                                <span class="font-bold text-slate-900 dark:text-white text-right">${car.rangeOrFuel}</span>
+                            </div>
+                            <div class="py-2.5 flex justify-between gap-4">
+                                <span class="text-slate-500 dark:text-slate-400 font-medium">${t.weight}</span>
+                                <span class="font-bold text-slate-900 dark:text-white text-right">${car.weight}</span>
+                            </div>
+                            <div class="py-2.5 flex justify-between gap-4">
+                                <span class="text-slate-500 dark:text-slate-400 font-medium">${t.filterBody}</span>
+                                <span class="font-bold text-slate-900 dark:text-white text-right">${car.body} (${car.fuel})</span>
+                            </div>
+                        </div>
+
+                        <!-- Modal Bottom Buttons -->
+                        <div class="flex items-center gap-3">
+                            <button onclick="toggleCompare(${car.id}); openCarModal(${car.id});" class="flex-1 py-3 px-4 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 ${
+                                isComp
+                                    ? 'bg-emerald-600 text-white'
+                                    : 'bg-blue-600 hover:bg-blue-700 text-white'
+                            }">
+                                <i class="fa-solid ${isComp ? 'fa-check' : 'fa-code-compare'}"></i>
+                                <span>${t.compare}</span>
+                            </button>
+                            <button onclick="toggleFavorite(${car.id}); openCarModal(${car.id});" class="py-3 px-4 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-white font-bold text-xs sm:text-sm transition-all">
+                                <i class="${isFav ? 'fa-solid text-rose-500' : 'fa-regular'} fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('carModalContent').innerHTML = content;
+            document.getElementById('carDetailModal').classList.remove('hidden');
+        }
+
+        function closeCarModal() {
+            document.getElementById('carDetailModal').classList.add('hidden');
+        }
+
+        // ==========================================
+        // 9. FAVORITES & COMPARISON SYSTEM
+        // ==========================================
+        function toggleFavorite(carId) {
+            const idx = favorites.indexOf(carId);
+            if (idx === -1) {
+                favorites.push(carId);
+                showToast(translations[currentLang].savedFav);
+            } else {
+                favorites.splice(idx, 1);
+                showToast(translations[currentLang].removedFav);
+            }
+            localStorage.setItem('autoworld_favs', JSON.stringify(favorites));
+            updateBadges();
+            applyFilters();
+        }
+
+        function toggleCompare(carId) {
+            const idx = compareList.indexOf(carId);
+            if (idx === -1) {
+                if (compareList.length >= 3) {
+                    showToast(translations[currentLang].maxCompareAlert);
+                    return;
+                }
+                compareList.push(carId);
+                showToast(translations[currentLang].addedCompare);
+            } else {
+                compareList.splice(idx, 1);
+                showToast(translations[currentLang].removedCompare);
+            }
+            localStorage.setItem('autoworld_compare', JSON.stringify(compareList));
+            updateBadges();
+            applyFilters();
+        }
+
+        function clearCompareList() {
+            compareList = [];
+            localStorage.setItem('autoworld_compare', JSON.stringify(compareList));
+            updateBadges();
+            applyFilters();
+            openCompareModal();
+        }
+
+        function updateBadges() {
+            const favBadge = document.getElementById('favCountBadge');
+            if (favorites.length > 0) {
+                favBadge.textContent = favorites.length;
+                favBadge.classList.remove('hidden');
+            } else {
+                favBadge.classList.add('hidden');
+            }
+
+            document.getElementById('compareCountBadge').textContent = `${compareList.length}/3`;
+        }
+
+        function openCompareModal() {
+            const body = document.getElementById('compareModalBody');
+            const t = translations[currentLang];
+            const selectedCars = compareList.map(id => carsDatabase.find(c => c.id === id)).filter(Boolean);
+
+            if (selectedCars.length === 0) {
+                body.innerHTML = `
+                    <div class="text-center py-12">
+                        <i class="fa-solid fa-code-compare text-4xl text-slate-300 dark:text-slate-700 mb-3"></i>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto">${t.emptyCompare}</p>
+                    </div>
+                `;
+            } else {
+                // Find best metrics for highlighting
+                const maxHp = Math.max(...selectedCars.map(c => c.hp));
+                const minAccel = Math.min(...selectedCars.map(c => c.accel));
+                const maxSpeed = Math.max(...selectedCars.map(c => c.topSpeed));
+
+                body.innerHTML = `
+                    <table class="w-full text-left border-collapse min-w-[600px]">
+                        <thead>
+                            <tr>
+                                <th class="p-3 w-1/4 text-xs uppercase text-slate-400 font-bold">Parametr</th>
+                                ${selectedCars.map(car => `
+                                    <th class="p-3 w-1/4 align-top">
+                                        <div class="relative rounded-xl overflow-hidden h-32 mb-2.5">
+                                            <img src="${car.image}" class="w-full h-full object-cover">
+                                            <button onclick="toggleCompare(${car.id}); openCompareModal();" class="absolute top-2 right-2 w-7 h-7 rounded-full bg-slate-900/75 text-white text-xs flex items-center justify-center hover:bg-rose-600">
+                                                <i class="fa-solid fa-trash"></i>
+                                            </button>
+                                        </div>
+                                        <div class="text-[11px] font-bold text-blue-600 dark:text-blue-400 uppercase">${car.brand}</div>
+                                        <div class="font-display font-bold text-sm sm:text-base text-slate-900 dark:text-white">${car.model}</div>
+                                    </th>
+                                `).join('')}
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 dark:divide-slate-800 text-xs sm:text-sm">
+                            <tr>
+                                <td class="p-3 font-semibold text-slate-500">${t.price}</td>
+                                ${selectedCars.map(c => `<td class="p-3 font-extrabold text-slate-900 dark:text-white">$${c.price.toLocaleString('en-US')}</td>`).join('')}
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-semibold text-slate-500">${t.power}</td>
+                                ${selectedCars.map(c => `<td class="p-3 font-bold ${c.hp === maxHp ? 'text-emerald-600 dark:text-emerald-400' : ''}">${c.hp} HP ${c.hp === maxHp ? '🏆' : ''}</td>`).join('')}
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-semibold text-slate-500">0-100 km/h</td>
+                                ${selectedCars.map(c => `<td class="p-3 font-bold ${c.accel === minAccel ? 'text-emerald-600 dark:text-emerald-400' : ''}">${c.accel} s ${c.accel === minAccel ? '⚡' : ''}</td>`).join('')}
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-semibold text-slate-500">${t.topSpeed}</td>
+                                ${selectedCars.map(c => `<td class="p-3 font-bold ${c.topSpeed === maxSpeed ? 'text-emerald-600 dark:text-emerald-400' : ''}">${c.topSpeed} km/h</td>`).join('')}
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-semibold text-slate-500">${t.engine}</td>
+                                ${selectedCars.map(c => `<td class="p-3">${c.engine}</td>`).join('')}
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-semibold text-slate-500">${t.torque}</td>
+                                ${selectedCars.map(c => `<td class="p-3 font-semibold">${c.torque}</td>`).join('')}
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-semibold text-slate-500">${t.drivetrain}</td>
+                                ${selectedCars.map(c => `<td class="p-3">${c.drivetrain}</td>`).join('')}
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-semibold text-slate-500">${t.rangeOrFuel}</td>
+                                ${selectedCars.map(c => `<td class="p-3">${c.rangeOrFuel}</td>`).join('')}
+                            </tr>
+                        </tbody>
+                    </table>
+                `;
+            }
+
+            document.getElementById('compareModal').classList.remove('hidden');
+        }
+
+        function closeCompareModal() {
+            document.getElementById('compareModal').classList.add('hidden');
+        }
+
+        // Close modals on backdrop click or Escape key
+        window.addEventListener('click', (e) => {
+            if (e.target.id === 'carDetailModal') closeCarModal();
+            if (e.target.id === 'compareModal') closeCompareModal();
+        });
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeCarModal();
+                closeCompareModal();
+            }
+        });
+
+        // Toast helper
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('toastNotification');
+            document.getElementById('toastMessage').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2400);
+        }
+    </script>
+</body>
+</html>
